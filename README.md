@@ -75,13 +75,24 @@ needed.
 | macOS | `AVA1942-osx-arm64.tar.gz` (Apple silicon), `AVA1942-osx-x64.tar.gz` (Intel) |
 | Linux | `AVA1942-linux-x64.tar.gz`, `AVA1942-linux-arm64.tar.gz`, `AVA1942-linux-arm.tar.gz` |
 
-```bash
-tar -xzf AVA1942-linux-x64.tar.gz     # or linux-arm64, linux-arm, osx-arm64, osx-x64
-./AVA1942
-```
+- **Windows**: unzip and run `AVA1942.exe`.
+- **macOS**: untar and open `AVA1942.app` (drag it to Applications if you like). It isn't signed with an Apple
+  developer ID, so the first time macOS won't open it: choose **Done**, then open **System Settings › Privacy &
+  Security**, scroll down to the note about AVA1942 and click **Open Anyway**. After that it opens like any other
+  app. If macOS says instead that the app "is damaged and can't be opened", it isn't: clear the download mark
+  once, in Terminal in the folder the app is in, then open it:
+  ```bash
+  xattr -dr com.apple.quarantine AVA1942.app
+  ```
+- **Linux**: untar and run it; `install-desktop` puts it in the app launcher with its icon (`uninstall-desktop`
+  takes it out again; after moving the game, install again):
+  ```bash
+  tar -xzf AVA1942-linux-x64.tar.gz     # or linux-arm64, linux-arm
+  ./AVA1942
+  ./AVA1942 install-desktop
+  ```
 
-On Windows, unzip and run `AVA1942.exe`. On macOS, if Gatekeeper refuses to open it, run
-`xattr -d com.apple.quarantine AVA1942` once. Run with `--no-audio` for silence.
+Run with `--no-audio` for silence; `AVA1942 --version` prints the version.
 
 **Sound** comes through OpenAL Soft, built in for every platform. In a virtual machine the game
 detects it and uses a larger audio buffer, so the sound doesn't break up.
